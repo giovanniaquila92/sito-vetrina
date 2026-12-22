@@ -367,7 +367,7 @@
           <ul>
             <li><a href="https://fisacgruppointesasanpaolo.it/chi-dove-cosa/coordinatori-delle-rsa/">Coordinatori delle
                 RSA</a></li>
-            <li><a href="mailto:ptmfisac@fisac.net">ptmfisac@fisac.net</a></li>
+            <li><a href="#" class="em" data-u="ptmfisac" data-d="fisac.net">Email (attiva JavaScript)</a></li>
           </ul>
         </article>
         <article class="card">
@@ -377,7 +377,7 @@
             <li><a href="https://referto.plvhitball.it/index.php?route=team/player/view&amp;player_id=176">Statistiche
                 da giocatore e cronistoria</a></li>
             <li><a href="https://www.plvhitball.it/organigramma/">Organigramma PLV</a></li>
-            <li><a href="mailto:giudicesportivo@plvhitball.it">giudicesportivo@plvhitball.it</a></li>
+            <li><a href="#" class="em" data-u="giudicesportivo" data-d="plvhitball.it">Email (attiva JavaScript)</a></li>
           </ul>
           <ul class="tags">
             <li>2° al PLV Start 2023/24</li>
@@ -531,7 +531,14 @@
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); li.classList.toggle('on'); }
       });
     });
+
+    document.querySelectorAll('a.em').forEach(function (a) {
+      var addr = a.dataset.u + String.fromCharCode(64) + a.dataset.d;
+      a.href = 'mailto:' + addr;
+      a.textContent = addr;
+    });
   </script>
+
 </body>
 
 </html>
